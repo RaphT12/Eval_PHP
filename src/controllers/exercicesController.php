@@ -1,0 +1,9 @@
+<?php
+
+
+
+
+
+render('exercices', false, [
+	
+]);

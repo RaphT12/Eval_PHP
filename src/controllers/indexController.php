@@ -1,35 +1,42 @@
 <?php
 
-$error = [];
+use Models\Coach;
 
-if (!empty($_POST)) {
-	$user = new Models\User();
+$coach = new Coach();
+$messageErreur = [];
 
-	try {
-		$user->setUsername($_POST['username']);
-	} catch (\Exception $e) {
-		$error['username'] = $e->getMessage();
-	}
-	try {
-		$user->setEmail($_POST['email']);
-	} catch (\Exception $e) {
-		$error['email'] = $e->getMessage();
-	}
-	try {
-		$user->setPassword($_POST['password']);
-	} catch (\Exception $e) {
-		$error['password'] = $e->getMessage();
-	}
+if ($_SERVER["REQUEST_METHOD"] == "POST"){
+	if(!isset($_POST['name']) && !isset($_POST['spe'])){
+		$messageErreur['rien'] = "Vous n'avez rien remplie";
+		redirectTo("/");
+	}else{
+		if($_POST['name'] == ''){
+			$messageErreur['textVide'] = "Ce champs est obligatoire";
+		}
 
-	if (empty($error)) {
-		if ($user->register()) {
-			redirectTo('/');
-		} else {
-			$error['global'] = 'Echec de l\'enregistrement';
+		if($_POST['spe'] == ''){
+			$messageErreur['speVide'] = "Ce champs est obligatoire";
+		}
+
+		if(empty($messageErreur)){
+			$nomComplet = $_POST['name'];
+			$specialite = $_POST['spe'];
+			$coach->setFullName($nomComplet);
+			$coach->setspeciality($specialite);
+			$coach->newCoach();
+			$messagesucces = 'coach ajouter';
 		}
 	}
 }
 
+
+
+
+
+
+
+
 render('index', false, [
-	'error' => $error,
+	'messageErreur' => $messageErreur,
+	'coachs' => $coach->getAll(),
 ]);

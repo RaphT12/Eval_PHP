@@ -10,7 +10,11 @@
 	<?php } ?>
 	<title>Document<?= isset($title) ? ' - ' . $title : '' ?></title>
 </head>
-
+<header>
+	<a href="/"><h1>SPORT</h1></a>
+	<a href="/">coach</a>
+	<a href="exercices">exo</a>
+</header>
 <body>
 	<main>
 		<?= $content ?>
